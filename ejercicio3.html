@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Suma de Números</title>
+</head>
+<body>
+    <!-- Enlaces a los ejercicios -->
+    <a href="index.html"><button type="button">Ejercicio 1</button></a>
+    <a href="ejercicio2.html"><button type="button">Ejercicio 2</button></a>
+    <a href="ejercicio3.html"><button type="button">Ejercicio 3</button></a>
+    <a href="ejercicio4.html"><button type="button">Ejercicio 4</button></a>
+    <a href="ejercicio5.html"><button type="button">Ejercicio 5</button></a> <hr>
+    
+    <form id="sumaForm">
+        <label for="numero">Introduce un número:</label>
+        <input type="text" id="numero" name="numero" required>
+        <button type="submit">Calcular suma</button>
+    </form>
+    <div id="resultado"></div>
+    <script>
+    document.getElementById('sumaForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const valor = document.getElementById('numero').value;
+        const numero = parseInt(valor, 10);
+        const resultadoDiv = document.getElementById('resultado');
+        if (isNaN(numero) || numero < 1) {
+            resultadoDiv.textContent = 'Por favor, introduce un número válido mayor o igual a 1.';
+            return;
+        }
+        let suma = 0;
+        for (let i = 1; i <= numero; i++) {
+            suma += i;
+        }
+        resultadoDiv.textContent = `La suma de los números del 1 al ${numero} es ${suma}`;
+    });
+    </script>
+</body>
+</html>

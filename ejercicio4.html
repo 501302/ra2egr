@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Suma hasta 100</title>
+</head>
+<body>
+    <!-- Enlaces a los ejercicios -->
+    <a href="index.html"><button type="button">Ejercicio 1</button></a>
+    <a href="ejercicio2.html"><button type="button">Ejercicio 2</button></a>
+    <a href="ejercicio3.html"><button type="button">Ejercicio 3</button></a>
+    <a href="ejercicio4.html"><button type="button">Ejercicio 4</button></a>
+    <a href="ejercicio5.html"><button type="button">Ejercicio 5</button></a> <hr>
+    
+    <form id="numerosForm">
+        <label for="numero">Introduce un número:</label>
+        <input type="number" id="numero" name="numero" required>
+        <button type="submit">Agregar</button>
+    </form>
+    <div id="mensaje"></div>
+    <script>
+    let suma = 0;
+    let contador = 0;
+    let terminado = false;
+
+    document.getElementById('numerosForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        if (terminado) return;
+        const valor = parseFloat(document.getElementById('numero').value);
+        if (isNaN(valor)) {
+            document.getElementById('mensaje').textContent = 'Por favor, introduce un número válido.';
+            return;
+        }
+        suma += valor;
+        contador++;
+        if (suma > 100) {
+            document.getElementById('mensaje').textContent =
+                `¡Has superado 100! Total acumulado: ${suma}. Números introducidos: ${contador}.`;
+            terminado = true;
+        } else {
+            document.getElementById('mensaje').textContent =
+                `Total acumulado: ${suma}. Números introducidos: ${contador}.`;
+            document.getElementById('numero').value = '';
+            document.getElementById('numero').focus();
+        }
+    });
+    </script>
+</body>
+</html>
